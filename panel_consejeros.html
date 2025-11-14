@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Consejeros - Cruz Roja</title>
+  <link rel="stylesheet" href="panel_style.css">
+  <link rel="icon" type="image/png" href="./imagenes/xxxz-10.png">
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+</head>
+<body>
+  <!-- Barra superior -->
+  <header class="header">
+    <div class="header-left">
+      <button id="menuBtn">☰</button>
+      <img src="./imagenes/ilogo-10-10.png" alt="Logo Cruz Roja" class="logo">
+      <h2>Consejeros</h2>
+    </div>
+    <div class="header-right">
+      <span id="nombreUsuario"></span>
+    </div>
+  </header>
+
+  <!-- Menú lateral -->
+  <nav id="sidebar">
+    <ul>
+      <li data-section="inicio">Inicio</li>
+      <li data-section="juntas">Juntas</li>
+      <li data-section="cursos">Cursos</li>
+      <li data-section="qr">Pase de lista</li>
+      <li data-section="acuerdos">Acuerdos</li>
+      <li data-section="usuario">Editar usuario</li>
+      <li id="cerrarSesionMenu" class="cerrar-sesion">Cerrar sesión</li>
+    </ul>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main id="mainContent">
+
+    <!-- 📰 Sección Inicio -->
+    <section id="inicio" class="active">
+      <h3>Noticias y Actualizaciones</h3>
+      <div class="tarjetas-noticias">
+
+        <div class="tarjeta">
+          <img src="./imagenes/brigada.jpeg" alt="Brigada médica">
+          <div class="texto">
+            <h4>Brigada Médica en Tehuacán</h4>
+            <p>Más de 200 personas atendidas en la jornada médica gratuita realizada por la Cruz Roja.</p>
+            <span>📅 8 Septiembre 2025</span>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <img src="./imagenes/primeros_auxilios.jpeg" alt="Capacitación primeros auxilios">
+          <div class="texto">
+            <h4>Capacitación en Primeros Auxilios</h4>
+            <p>Consejeros y voluntarios recibieron formación actualizada sobre atención inmediata y RCP.</p>
+            <span>📅 7 Junio 2025</span>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <img src="./imagenes/centro_acopio.jpeg" alt="Centro de Acopio">
+          <div class="texto">
+            <h4>Centro de Acopio</h4>
+            <p>La Cruz Roja Mexicana instaló un centro de acopio para apoyar a las familias damnificadas por las inundaciones en Poza Rica y la Sierra Norte de Puebla.</p>
+            <span>📅 14 Octubre 2025</span>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <img src="./imagenes/tomografia.jpeg" alt="Nuevo tomógrafo hospital Cruz Roja">
+          <div class="texto">
+            <h4>Nuevo Tomógrafo para el Hospital de la Cruz Roja</h4>
+            <p>Gracias al apoyo de empresas solidarias, se entregó un moderno tomógrafo para mejorar el diagnóstico y atención médica.</p>
+            <span>📅 6 Octubre 2025</span>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <img src="./imagenes/pericos.jpeg" alt="Donativos Pericos">
+          <div class="texto">
+            <h4>Donativos</h4>
+            <p>Gracias al equipo de béisbol "Pericos" por su donativo de más de 64 mil pesos, apoyando nuestra labor humanitaria.</p>
+            <span>📅 6 Noviembre 2025</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+<!-- Sección Juntas -->
+<section id="juntas">
+  <h3>Juntas Programadas 2026</h3>
+  <p class="intro">Pulsa para agregarla a tu calendario de Google o Apple.</p>
+
+  <div class="grid-juntas">
+    <div class="card-junta">
+      <div class="fecha">
+        <span class="dia">15</span>
+        <span class="mes">Ene</span>
+      </div>
+      <div class="contenido">
+        <h4>Junta de Enero</h4>
+        <p>Inicio de año y planeación estratégica de actividades, metas y prioridades.</p>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Junta+de+Enero+Cruz+Roja&dates=20260115T150000Z/20260115T170000Z"
+           target="_blank" class="btn-calendario">Agregar al calendario</a>
+      </div>
+    </div>
+
+    <div class="card-junta">
+      <div class="fecha">
+        <span class="dia">15</span>
+        <span class="mes">Mar</span>
+      </div>
+      <div class="contenido">
+        <h4>Junta de Marzo</h4>
+        <p>Revisión de proyectos de primeros auxilios y capacitación de brigadas locales.</p>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Junta+de+Marzo+Cruz+Roja&dates=20250315T150000Z/20250315T170000Z"
+           target="_blank" class="btn-calendario">Agregar al calendario</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sección Cursos -->
+<section id="cursos">
+  <h3>Cursos Disponibles</h3>
+  <p class="intro">Consulta los próximos cursos y agrégalos fácilmente a tu calendario.</p>
+
+  <div class="grid-cursos">
+    <div class="card-junta">
+      <div class="fecha">
+        <span class="dia">15</span>
+        <span class="mes">Nov</span>
+      </div>
+      <div class="contenido">
+        <h4>Curso de Primeros Auxilios</h4>
+        <p>Duración: 3 horas | Lugar: Auditorio Central</p>
+        <a href="#"
+           class="btn-calendario"
+           data-titulo="Curso de Primeros Auxilios"
+           data-fecha="2025-11-15T09:00:00"
+           data-duracion="3"
+           data-ubicacion="Auditorio Central">
+           Agregar al calendario
+        </a>
+      </div>
+    </div>
+
+    <div class="card-junta">
+      <div class="fecha">
+        <span class="dia">22</span>
+        <span class="mes">Nov</span>
+      </div>
+      <div class="contenido">
+        <h4>Curso de Liderazgo y Trabajo en Equipo</h4>
+        <p>Duración: 2 horas | Lugar: Sala 2</p>
+        <a href="#"
+           class="btn-calendario"
+           data-titulo="Curso de Liderazgo y Trabajo en Equipo"
+           data-fecha="2025-11-22T11:00:00"
+           data-duracion="2"
+           data-ubicacion="Sala 2">
+           Agregar al calendario
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Sección QR -->
+    <section id="qr">
+      <h3>Pase de Lista con QR</h3>
+      <p>Escanea el código QR de la junta para registrar tu asistencia.</p>
+      <div id="qr-reader" style="width: 100%; max-width: 320px; margin: auto;"></div>
+      <p id="asistencias">Asistencias registradas: <strong>0</strong></p>
+    </section>
+
+    <!-- Sección Acuerdos -->
+    <section id="acuerdos">
+      <h3>Acuerdos y Mejoras</h3>
+      <div class="acuerdos-contenedor">
+        <button id="btnAgregarAcuerdo">➕ Agregar acuerdo</button>
+        <ul id="listaAcuerdos">
+          <li>✔️ Compra de nuevo equipo médico para delegaciones rurales.</li>
+          <li>✔️ Capacitación en primeros auxilios con simulaciones reales.</li>
+          <li>✔️ Comités de revisión trimestral en cada zona.</li>
+        </ul>
+      </div>
+    </section>
+
+<!-- Editar Usuario -->
+<section id="usuario">
+  <h3>Editar Usuario</h3>
+
+  <!-- Foto de perfil -->
+  <div class="foto-container">
+    <img id="previewFoto" src="./imagenes/perfil_default.png" alt="Foto de perfil">
+    <label for="fotoPerfil" class="btn-foto">Cambiar foto</label>
+    <input type="file" id="fotoPerfil" accept="image/*" style="display: none;">
+  </div>
+
+  <!-- Formulario -->
+  <form id="formUsuario">
+    <label>Nombre:</label>
+    <input type="text" id="nombreEdit" placeholder="Tu nombre completo" required>
+
+    <label>Correo:</label>
+    <input type="email" id="correoEdit" placeholder="correo@ejemplo.com" required>
+
+    <label>Contraseña:</label>
+    <input type="password" id="passEdit" placeholder="Nueva contraseña" required>
+
+    <label>Número de celular:</label>
+    <input type="tel" id="celularEdit" placeholder="Ejemplo: 2221234567" pattern="[0-9]{10}" maxlength="10">
+
+    <label>Dirección:</label>
+    <textarea id="direccionEdit" placeholder="Calle, número, colonia, ciudad"></textarea>
+
+    <button type="submit">Guardar Cambios</button>
+  </form>
+
+  <!-- Mensaje de confirmación -->
+  <p id="mensajeGuardado" style="text-align:center; margin-top:10px; color:green; display:none;">
+    ✅ Cambios guardados correctamente.
+  </p>
+</section>
+
+<!-- Script para manejo de datos -->
+<script>
+  const fotoInput = document.getElementById("fotoPerfil");
+  const previewFoto = document.getElementById("previewFoto");
+  const formUsuario = document.getElementById("formUsuario");
+  const mensajeGuardado = document.getElementById("mensajeGuardado");
+
+  // Cargar datos guardados al iniciar
+  window.addEventListener("DOMContentLoaded", () => {
+    const datos = JSON.parse(localStorage.getItem("usuarioDatos"));
+    if (datos) {
+      document.getElementById("nombreEdit").value = datos.nombre || "";
+      document.getElementById("correoEdit").value = datos.correo || "";
+      document.getElementById("passEdit").value = datos.contrasena || "";
+      document.getElementById("celularEdit").value = datos.celular || "";
+      document.getElementById("direccionEdit").value = datos.direccion || "";
+      if (datos.foto) previewFoto.src = datos.foto;
+    }
+  });
+
+  // Previsualizar nueva foto de perfil
+  fotoInput.addEventListener("change", function() {
+    const file = this.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = e => previewFoto.src = e.target.result;
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Guardar datos en localStorage
+  formUsuario.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // Validación mínima
+    const nombre = document.getElementById("nombreEdit").value.trim();
+    const correo = document.getElementById("correoEdit").value.trim();
+    const contrasena = document.getElementById("passEdit").value.trim();
+
+    if (!nombre || !correo || !contrasena) {
+      alert("Por favor completa todos los campos obligatorios.");
+      return;
+    }
+
+    const datosUsuario = {
+      nombre,
+      correo,
+      contrasena,
+      celular: document.getElementById("celularEdit").value.trim(),
+      direccion: document.getElementById("direccionEdit").value.trim(),
+      foto: previewFoto.src
+    };
+
+    localStorage.setItem("usuarioDatos", JSON.stringify(datosUsuario));
+
+    // Mostrar mensaje visual de éxito
+    mensajeGuardado.style.display = "block";
+    setTimeout(() => {
+      mensajeGuardado.style.display = "none";
+    }, 2000);
+  });
+</script>
+
+
+  <footer>
+    <p>© 2025 Cruz Roja Mexicana | Panel Consejeros</p>
+  </footer>
+
+  <script>
+    // ==== NOMBRE DE USUARIO ====
+    const usuario = localStorage.getItem("usuario") || " ";
+    document.getElementById("nombreUsuario").textContent = usuario;
+
+    // ==== MENÚ LATERAL ====
+    const menuBtn = document.getElementById("menuBtn");
+    const sidebar = document.getElementById("sidebar");
+    menuBtn.addEventListener("click", () => sidebar.classList.toggle("active"));
+
+    // ==== CAMBIO DE SECCIONES ====
+    document.querySelectorAll("#sidebar li[data-section]").forEach(li => {
+      li.addEventListener("click", () => {
+        document.querySelectorAll("main section").forEach(s => s.classList.remove("active"));
+        document.getElementById(li.dataset.section).classList.add("active");
+        sidebar.classList.remove("active");
+      });
+    });
+
+    // ==== CERRAR SESIÓN DESDE EL MENÚ ====
+    document.getElementById("cerrarSesionMenu").addEventListener("click", () => {
+      localStorage.removeItem("usuario");
+      window.location.href = "index.html";
+    });
+
+    // ==== ESCÁNER QR ====
+    let asistencias = 0;
+    function onScanSuccess(decodedText) {
+      alert("Asistencia registrada: " + decodedText);
+      asistencias++;
+      document.querySelector("#asistencias strong").textContent = asistencias;
+    }
+    window.addEventListener("load", () => {
+      if (window.Html5QrcodeScanner) {
+        const scanner = new Html5QrcodeScanner("qr-reader", { fps: 10, qrbox: 200 });
+        scanner.render(onScanSuccess);
+      }
+    });
+
+    // ==== FORMULARIO USUARIO ====
+    document.getElementById("formUsuario").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("Cambios guardados correctamente ✅");
+    });
+
+    // ==== AÑADIR A CALENDARIO (Cursos) ====
+    document.querySelectorAll(".btn-calendario[data-titulo]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        const titulo = btn.dataset.titulo;
+        const inicio = new Date(btn.dataset.fecha);
+        const duracionHoras = parseInt(btn.dataset.duracion);
+        const fin = new Date(inicio.getTime() + duracionHoras * 60 * 60 * 1000);
+        const ubicacion = btn.dataset.ubicacion;
+
+        const googleUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titulo)}&dates=${inicio.toISOString().replace(/-|:|\.\d+/g, '')}/${fin.toISOString().replace(/-|:|\.\d+/g, '')}&details=${encodeURIComponent("Evento del sistema de voluntarios")}&location=${encodeURIComponent(ubicacion)}&sf=true&output=xml`;
+
+        const ics = `
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:${titulo}
+DTSTART:${inicio.toISOString().replace(/-|:|\.\d+/g, '')}
+DTEND:${fin.toISOString().replace(/-|:|\.\d+/g, '')}
+LOCATION:${ubicacion}
+DESCRIPTION:Evento del sistema de voluntarios
+END:VEVENT
+END:VCALENDAR`;
+        const blob = new Blob([ics], { type: "text/calendar" });
+        const url = URL.createObjectURL(blob);
+        const esIOS = /iPad|iPhone|Macintosh/.test(navigator.userAgent);
+        if (esIOS) {
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = `${titulo}.ics`;
+          link.click();
+        } else {
+          window.open(googleUrl, "_blank");
+        }
+      });
+    });
+
+  
+  // Obtener elementos
+  const btnAgregar = document.getElementById("btnAgregarAcuerdo");
+  const lista = document.getElementById("listaAcuerdos");
+
+  btnAgregar.addEventListener("click", () => {
+    const nuevoAcuerdo = prompt("Escribe el nuevo acuerdo:");
+
+    if (nuevoAcuerdo && nuevoAcuerdo.trim() !== "") {
+      const li = document.createElement("li");
+      li.textContent = "✔️ " + nuevoAcuerdo;
+      lista.appendChild(li);
+    }
+  });
+  </script>
+</body>
+</html>

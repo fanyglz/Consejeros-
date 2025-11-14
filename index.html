@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de Sesión - Cruz Roja</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- === LOADER CON VIDEO === -->
+    <div id="loader">
+        <video autoplay muted loop playsinline id="videoLoader">
+            <source src="./imagenes/Cargacorta.mp4" type="video/mp4">
+            Tu navegador no soporta videos.
+        </video>
+    </div>
+
+    <!-- === CONTENIDO PRINCIPAL === -->
+    <div class="login-container">
+        <div class="logo">
+            <img src="./imagenes/ilogo-10-10.png" alt="Cruz Roja Mexicana">
+            <h2>Consejeros Cruz Roja</h2>
+        </div>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="usuario">Usuario</label>
+                <input type="text" id="usuario" name="usuario" placeholder="Ingresa tu usuario" required>
+            </div>
+
+            <div class="input-group">
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" name="contrasena" placeholder="Ingresa tu contraseña" required>
+            </div>
+
+            <button type="submit" class="btn-login">Iniciar Sesión</button>
+
+            <p class="mensaje-error" id="mensajeError"></p>
+        </form>
+    </div>
+
+    <script>
+        // ==== OCULTAR LOADER CUANDO CARGA LA PÁGINA ====
+        window.addEventListener("load", () => {
+            const loader = document.getElementById("loader");
+            loader.classList.add("oculto");
+        });
+
+        // ==== SIMULACIÓN DE BASE DE DATOS DE CONSEJEROS ====
+        const consejeros = [
+            { usuario: "consejero1", contrasena: "cruzroja2025" },
+            { usuario: "admincr", contrasena: "roja123" },
+            { usuario: "fany", contrasena: "consejera25" }
+        ];
+
+        // ==== VALIDACIÓN DEL FORMULARIO ====
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const usuario = document.getElementById("usuario").value.trim();
+            const contrasena = document.getElementById("contrasena").value.trim();
+            const mensajeError = document.getElementById("mensajeError");
+
+            const consejeroValido = consejeros.find(
+                c => c.usuario === usuario && c.contrasena === contrasena
+            );
+
+            if (consejeroValido) {
+                mensajeError.textContent = "";
+                document.getElementById("loader").classList.remove("oculto");
+
+                // Simula pequeña carga antes de redirigir
+                setTimeout(() => {
+                    window.location.href = "panel_consejeros.html";
+                }, 1000);
+            } else {
+                mensajeError.textContent = "Usuario o contraseña incorrectos.";
+            }
+        });
+    </script>
+</body>
+</html>
